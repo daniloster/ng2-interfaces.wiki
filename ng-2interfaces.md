@@ -8,8 +8,7 @@ Using the [Angular2 Quick Start](https://angular.io/docs/ts/latest/quickstart.ht
 ### boot.ts
 Edit you boot file to have the code bellow
 
-`
-import {bootstrap} from 'angular2/platform/browser'
+`import {bootstrap} from 'angular2/platform/browser'
 import {bind, Inject, Injectable} from 'angular2/core'
 
 interface MyServiceInterface {
@@ -39,8 +38,7 @@ var serviceInjector = bind('myAliasService').toClass(MyService);
 }
 
 
-bootstrap(HelloComponent)
-`
+bootstrap(HelloComponent)`
 
 ### index.html
 For your index.html replace for it.
