@@ -9,7 +9,6 @@ Using the [Angular2 Quick Start](https://angular.io/docs/ts/latest/quickstart.ht
 Edit you boot file to have the code bellow
 
 `
-
 import {bootstrap} from 'angular2/platform/browser'
 import {bind, Inject, Injectable} from 'angular2/core'
 
@@ -41,11 +40,11 @@ var serviceInjector = bind('myAliasService').toClass(MyService);
 
 
 bootstrap(HelloComponent)
-
 `
 
 ### index.html
 For your index.html replace for it.
+
 `
 <html>
 <head>
@@ -77,15 +76,14 @@ For your index.html replace for it.
 </body>
 
 </html>
-
 `
 
 ## Understaing what has happened...
 
-Mostly the examples prodived by angular.io and people in the community regarding DI, it is using the concrete class. But with Typescript we can take advantage of using interfaces. When you define a interface you are setting up a protocol between 2 or more parts in a system/webapp/mobapp/whateverapp. The main advantage of it is that you can change your concrete class for another one and the effort to do it consist in changing your concrete class and the mapping (bind to create an injector). Thus, you can see that you wont need to change all the other parts of your whateverapp adapting to the new implementation.
+Mostly the examples provided by angular.io and people in the community regarding DI, it is using the concrete class. But with Typescript, we can take advantage of using interfaces. When you define an interface you are setting up a protocol between 2 or more parts in a system/webapp/mobapp/whateverapp. The main advantage of it is that you can change your concrete class for another one and the effort to do it consist in changing your concrete class and the mapping (bind to create an injector). Thus, you can see that you won't need to change all the other parts of your whateverapp adapting to the new implementation.
 
-I hope it help someone else.
+I hope it helps someone else.
 
 
 What I most love is breaking walls to make development easier. ;)
-Please, feedback with cricts and reviews. 
+Please, feedback with critics and reviews. 
