@@ -6,43 +6,55 @@ Welcome to the ng2-interfaces wiki!
 Using the [Angular2 Quick Start](https://angular.io/docs/ts/latest/quickstart.html) you will have your environment ready to proceed the next steps.
 
 ### boot.ts
-Edit you boot file to have the code bellow
+Edit your boot file to have the code bellow
 
-`import {bootstrap} from 'angular2/platform/browser'
-import {bind, Inject, Injectable} from 'angular2/core'
+`
+<html>
+<head>
+    <title>Boot.ts</title>
 
-interface MyServiceInterface {
-   getName: () => String;
-}
+    <script>
+        import {bootstrap} from 'angular2/platform/browser'
+        import {bind, Inject, Injectable} from 'angular2/core'
+        
+        interface MyServiceInterface {
+           getName: () => String;
+        }
+        
+        class MyService implements MyServiceInterface {
+           getName() {
+              return 'Dan';
+           }
+        }
 
-class MyService implements MyServiceInterface {
-   getName() {
-      return 'Dan';
-   }
-}
+        var serviceInjector = bind('myAliasService').toClass(MyService);
+        
+        
+        
+        @Component({
+           selector: 'hello',
+           template: 'Hello world, {{ name }}',
+           providers:[serviceInjector]
+        }) class HelloComponent {
+           name: String;
+           constructor(@Inject('myAliasService') private _service: MyServiceInterface){
+              this.name = _service.getName();
+           }   
+        }
+        
+        bootstrap(HelloComponent)
+    </script>
 
-var serviceInjector = bind('myAliasService').toClass(MyService);
+</head>
+<body>
+    
+</body>
 
-
-
-@Component({
-   selector: 'hello',
-   template: 'Hello world, {{ name }}',
-   providers:[serviceInjector]
-}) class HelloComponent {
-   name: String;
-   constructor(@Inject('myAliasService') private _service: MyServiceInterface){
-      this.name = _service.getName();
-   }
-   
-}
-
-
-bootstrap(HelloComponent)`
+</html>
+` 
 
 ### index.html
 For your index.html replace for it.
-
 `
 <html>
 <head>
