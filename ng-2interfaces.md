@@ -8,7 +8,7 @@ Using the [Angular2 Quick Start](https://angular.io/docs/ts/latest/quickstart.ht
 ### boot.ts
 Edit your boot file to have the code bellow
 
-`
+
 <html>
 <head>
     <title>Boot.ts</title>
@@ -27,7 +27,14 @@ Edit your boot file to have the code bellow
            }
         }
 
+        class MyServiceJordan implements MyServiceInterface {
+           getName() {
+              return 'Jordan';
+           }
+        }
+
         var serviceInjector = bind('myAliasService').toClass(MyService);
+        //var serviceInjector = bind('myAliasService').toClass(MyServiceJordan);
         
         
         
@@ -51,11 +58,11 @@ Edit your boot file to have the code bellow
 </body>
 
 </html>
-` 
+
 
 ### index.html
 For your index.html replace for it.
-`
+
 <html>
 <head>
     <title>Angular 2 QuickStart</title>
@@ -86,11 +93,19 @@ For your index.html replace for it.
 </body>
 
 </html>
-`
+
 
 ## Understaing what has happened...
 
 Mostly the examples provided by angular.io and people in the community regarding DI, it is using the concrete class. But with Typescript, we can take advantage of using interfaces. When you define an interface you are setting up a protocol between 2 or more parts in a system/webapp/mobapp/whateverapp. The main advantage of it is that you can change your concrete class for another one and the effort to do it consist in changing your concrete class and the mapping (bind to create an injector). Thus, you can see that you won't need to change all the other parts of your whateverapp adapting to the new implementation.
+
+You can try just changing the injector commented
+
+        
+            //var serviceInjector = bind('myAliasService').toClass(MyService);
+            var serviceInjector = bind('myAliasService').toClass(MyServiceJordan);
+
+
 
 I hope it helps someone else.
 
