@@ -9,6 +9,7 @@ Using the [Angular2 Quick Start](https://angular.io/docs/ts/latest/quickstart.ht
 Edit you boot file to have the code bellow
 
 `
+
 import {bootstrap} from 'angular2/platform/browser'
 import {bind, Inject, Injectable} from 'angular2/core'
 
@@ -40,6 +41,7 @@ var serviceInjector = bind('myAliasService').toClass(MyService);
 
 
 bootstrap(HelloComponent)
+
 `
 
 ### index.html
@@ -75,6 +77,7 @@ For your index.html replace for it.
 </body>
 
 </html>
+
 `
 
 ## Understaing what has happened...
